@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HK Smart Explorer - AI-Enhanced Smart Tourism App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #e60012;
+            --secondary: #ffcc00;
+            --dark: #1a1a1a;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: #c4000f;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.2rem;
+            color: var(--dark);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            margin: 15px auto;
+        }
+        
+        /* Problem Section */
+        .problem-section {
+            background-color: white;
+        }
+        
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .problem-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .problem-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .problem-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .problem-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        /* Solution Section */
+        .solution-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+        }
+        
+        .solution-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .solution-content p {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        /* Features Section */
+        .features-section {
+            background-color: white;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .feature-content {
+            padding: 25px;
+        }
+        
+        .feature-content h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+        
+        /* Benefits Section */
+        .benefits-section {
+            background-color: #f0f2f5;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .benefit-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .benefit-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        /* Tech Stack Section */
+        .tech-section {
+            background-color: white;
+        }
+        
+        .tech-logos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .tech-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .tech-logo i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1531265726475-52ad60219627?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-text {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            color: var(--secondary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 60px 0;
+            }
+            
+            .logo {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <h1 class="logo">HK Smart Explorer</h1>
+            <p class="tagline">AI-Enhanced Smart Tourism App for Hong Kong - Personalized, weather-aware, and crowd-optimized travel planning</p>
+            <a href="#features" class="btn">Explore Features</a>
+        </div>
+    </header>
+
+    <!-- Problem Statement Section -->
+    <section class="problem-section" id="problems">
+        <div class="container">
+            <h2 class="section-title">Challenges Facing Hong Kong Tourism</h2>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Incomplete Tourism Recovery</h3>
+                    <p>2025 arrivals (49M projected) lag pre-2019 (65M) due to reduced flights and post-COVID hesitancy.</p>
+                </div>
+                <div class="problem-card">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h3>Declining Spending</h3>
+                    <p>6% drop in Mainland overnight visitor spend (Q1 2025) from strong HKD and shift to experience-based tourism.</p>
+                </div>
+                <div class="problem-card">
+                    <i class="fas fa-globe"></i>
+                    <h3>Damaged Global Image</h3>
+                    <p>Political perceptions deter international tourists despite 30% non-Mainland growth in Q1 2025.</p>
+                </div>
+                <div class="problem-card">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Regional Competition</h3>
+                    <p>Singapore, Tokyo, and Bangkok draw premium travelers with better attractions and marketing.</p>
+                </div>
+                <div class="problem-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Overcrowding</h3>
+                    <p>51.5M visitors (August 2025) strain hotspots, raising prices and reducing charm.</p>
+                </div>
+                <div class="problem-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Lack of Innovative Attractions</h3>
+                    <p>Stagnant offerings fail to meet demands for immersive, eco-focused experiences.</p>
+                </div>
+                <div class="problem-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>HKTB App Limitations</h3>
+                    <p>Fragmented information, outdated interface, no personalization, poor offline access, and technical bugs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution-section" id="solution">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Our AI-Powered Solution</h2>
+            <div class="solution-content">
+                <p>HK Smart Explorer enhances the HKTB "Discover Hong Kong" app with AI-driven features to deliver personalized, weather-aware, budget-conscious, and crowd-optimized travel planning, while boosting HKTB analytics and vendor sales.</p>
+                <a href="#features" class="btn">Discover Features</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <h2 class="section-title">App Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="feature-content">
+                        <h3>AI-Powered Timing Recommendations</h3>
+                        <p>TSFM predicts optimal visit times/seasons using HKO weather data. Amazon Q Developer generates user-friendly prompts like "Best time for clear Sai Kung views." Kiro classifies conditions based on rainfall, temperature, typhoon risks.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1596422846543-75c6fc197f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="feature-content">
+                        <h3>Automated Trip Planner</h3>
+                        <p>Optimizes schedules with crowd avoidance and cost estimates. Amazon Q Developer queries like "Plan 4-day trip covering Disneyland, avoiding crowds."</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="feature-content">
+                        <h3>Budget Trip Planner</h3>
+                        <p>Low-cost mode caps spend with free attractions and hostels. Kiro suggests off-peak deals (20–30% savings in July–August).</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="feature-content">
+                        <h3>Expected Spending Forecast</h3>
+                        <p>Personalized breakdowns (accommodation, food, transport) using 2025 averages. Amazon Q Developer simulates "HK$5,000 for 4-day eco-trip."</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="feature-content">
+                        <h3>Auto-Blogging System</h3>
+                        <p>Generates blogs from GPS-tracked visits. Kiro creates engaging posts to attract tourists, with opt-in sharing.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="feature-content">
+                        <h3>Smart Feedback System</h3>
+                        <p>Collects text/voice ratings, analyzes sentiment, routes negatives to HKTB, positives to social media. Kiro for sentiment classification; Amazon Transcribe/Polly for voice handling.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="feature-content">
+                        <h3>HKTB Dashboard</h3>
+                        <p>Anonymized analytics on incoming tourists. Amazon Q Developer/QuickSight visualizes forecasts for resource planning.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1549451371-64aa98a6f660?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="feature-content">
+                        <h3>Delegated Vendor Recommendations</h3>
+                        <p>Personalizes inventory/festive dishes by tourist clusters to spread crowds. Kiro ensures varied suggestions (e.g., families to Kowloon, avoiding Central).</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1597079558114-207e4e566b9a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="feature-content">
+                        <h3>Cultural Audio Histories</h3>
+                        <p>GPS-triggered narrations for monasteries and historical sites. Amazon Q Developer/Polly generates multi-language audio scripts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section" id="benefits">
+        <div class="container">
+            <h2 class="section-title">Key Benefits</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <i class="fas fa-smile"></i>
+                    <h3>Enhanced Visitor Satisfaction</h3>
+                    <p>Weather-aware, crowd-free planning prevents disappointments, boosting retention.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Increased Spending</h3>
+                    <p>Budget options and upsell prompts counter 6% spending drop.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Reduced Overcrowding</h3>
+                    <p>Delegated schedules/vendors spread 49M visitors across neighborhoods.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <h3>HKTB Efficiency</h3>
+                    <p>Real-time dashboards optimize resource allocation for hotspots.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-globe"></i>
+                    <h3>Global Appeal</h3>
+                    <p>Auto-blogs and cultural audio rebuild Hong Kong's image, competing with regional rivals.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-store"></i>
+                    <h3>Vendor Revenue</h3>
+                    <p>Personalized recs drive 15% festive sales potential without overcrowding.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Innovation</h3>
+                    <p>AI-driven features make the app a modern, one-stop solution.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section class="tech-section" id="tech">
+        <div class="container">
+            <h2 class="section-title">Technology Stack</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 30px;">Our solution leverages cutting-edge technologies and AI services to deliver a seamless, intelligent tourism experience.</p>
+            <div class="tech-logos">
+                <div class="tech-logo">
+                    <i class="fab fa-python"></i>
+                    <span>Python</span>
+                </div>
+                <div class="tech-logo">
+                    <i class="fab fa-aws"></i>
+                    <span>AWS SageMaker</span>
+                </div>
+                <div class="tech-logo">
+                    <i class="fas fa-robot"></i>
+                    <span>Amazon Q Developer</span>
+                </div>
+                <div class="tech-logo">
+                    <i class="fas fa-brain"></i>
+                    <span>Kiro AI</span>
+                </div>
+                <div class="tech-logo">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Streamlit</span>
+                </div>
+                <div class="tech-logo">
+                    <i class="fas fa-cloud"></i>
+                    <span>APIs Integration</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">Ready to Transform Hong Kong Tourism?</h2>
+            <p class="cta-text">Join us in creating a smarter, more personalized tourism experience for visitors while boosting local businesses and reducing overcrowding.</p>
+            <a href="#" class="btn">Get Started Today</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>HK Smart Explorer</h3>
+                    <p>AI-Enhanced Smart Tourism App for Hong Kong</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#problems">Challenges</a></li>
+                        <li><a href="#solution">Our Solution</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#benefits">Benefits</a></li>
+                        <li><a href="#tech">Technology</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@hksmartexplorer.hk</li>
+                        <li><i class="fas fa-phone"></i> +852 1234 5678</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Hong Kong Tourism Board</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 HK Smart Explorer. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
